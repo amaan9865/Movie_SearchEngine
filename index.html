@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies World</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Recommendation controls">
+        <div class="brand-block">
+          <p class="eyebrow">Movie discovery</p>
+          <h1>Movies World</h1>
+          <p class="lede">Streamlined discovery for Hindi, Telugu, and English cinema across genres, moods, stars, years, and ratings.</p>
+        </div>
+
+        <form class="filters" id="filters">
+          <label class="field-label" for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="Try: action, family, Rajamouli, Nolan..." autocomplete="off" />
+
+          <fieldset>
+            <legend>Language</legend>
+            <div class="chip-grid" id="languageFilters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Genre</legend>
+            <div class="chip-grid" id="genreFilters"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Mood</legend>
+            <div class="chip-grid" id="moodFilters"></div>
+          </fieldset>
+
+          <div class="range-row">
+            <label for="ratingFilter">Minimum rating</label>
+            <output id="ratingValue">5.0</output>
+          </div>
+          <input id="ratingFilter" type="range" min="5" max="9.5" value="5" step="0.1" />
+
+          <div class="range-row">
+            <label for="yearFilter">Released after</label>
+            <output id="yearValue">2000</output>
+          </div>
+          <input id="yearFilter" type="range" min="2000" max="2026" value="2000" step="1" />
+
+          <div class="toggle-row">
+            <input id="familyFilter" type="checkbox" />
+            <label for="familyFilter">Family-friendly only</label>
+          </div>
+
+          <button class="reset-button" id="resetButton" type="button">Reset filters</button>
+        </form>
+      </aside>
+
+      <section class="results-panel" aria-label="Movie recommendations">
+        <header class="results-header">
+          <div>
+            <p class="eyebrow">Now discovering</p>
+            <h2 id="resultsTitle">Recommended for you</h2>
+            <p class="hero-copy">Explore 600+ films with poster art, smart filters, and platform suggestions.</p>
+          </div>
+          <div class="sort-control">
+            <label for="sortSelect">Sort</label>
+            <select id="sortSelect">
+              <option value="score">Best match</option>
+              <option value="rating">Highest rated</option>
+              <option value="year">Newest</option>
+              <option value="runtime">Shortest</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="stats-strip">
+          <div>
+            <span id="resultCount">0</span>
+            <small>matches</small>
+          </div>
+          <div>
+            <span id="watchlistCount">0</span>
+            <small>saved</small>
+          </div>
+          <div>
+            <span id="topGenre">Any</span>
+            <small>top genre</small>
+          </div>
+        </div>
+        <p class="availability-note">Platform labels are suggestions to check; live availability can change by country and date.</p>
+
+        <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        <div class="movie-grid" id="movieGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>No matches yet. Loosen a filter or try another genre, language, actor, or director.</p>
+      </section>
+    </main>
+
+    <script src="movies.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
